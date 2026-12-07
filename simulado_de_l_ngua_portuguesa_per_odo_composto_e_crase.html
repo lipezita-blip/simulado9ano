@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado de Língua Portuguesa — Período Composto e Crase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header class="bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white shadow-md border-b border-brand-700/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Título e descrição -->
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-blue-100">
+            <span>45 Questões</span>
+            <span>•</span>
+            <span>Crase, Coordenação e Subordinação</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            Simulado de Língua Portuguesa — Período Composto e Crase
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 max-w-2xl">
+            Pratique análise sintática, emprego do acento grave, orações coordenadas e orações subordinadas com questões objetivas e discursivas.
+          </p>
+        </div>
+
+        <!-- Cronômetro e Reembaralhar -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur-xs">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span class="text-xs text-blue-100 font-medium">Tempo:</span>
+            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-bold text-white tabular-nums">00:00:00</span>
+            <button id="toggleTimerBtn" type="button" title="Pausar ou retomar cronômetro" class="ml-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-blue-50 transition cursor-pointer">
+              Pausar
+            </button>
+          </div>
+
+          <button id="reshuffleBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>Reembaralhar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso e Contador de Respondidas -->
+      <div class="mt-5 pt-4 border-t border-white/15">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="text-blue-100 font-medium">
+              Respondidas: <strong id="answeredCount" class="text-white font-bold">0</strong> de <strong id="totalCount" class="text-white font-bold">45</strong>
+            </span>
+            <span id="flaggedBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              0 marcadas para revisar
+            </span>
+          </div>
+          <span id="progressPercent" class="font-extrabold text-amber-300 tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-brand-950/80 rounded-full overflow-hidden border border-white/10">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA DE FILTROS E AÇÕES -->
+  <section class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5 lg:space-y-0 lg:flex lg:items-center lg:justify-between lg:gap-4">
+
+      <!-- Filtros por Tema e Status -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+        <!-- Tema -->
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 sm:pb-0" role="group" aria-label="Filtrar por tema">
+          <button data-topic="Todas" type="button" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-brand-800 text-white shadow-2xs">
+            Todas (45)
+          </button>
+          <button data-topic="Crase" type="button" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Crase
+          </button>
+          <button data-topic="Coordenação" type="button" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Coordenação
+          </button>
+          <button data-topic="Subordinação" type="button" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Subordinação
+          </button>
+        </div>
+
+        <span class="hidden sm:inline-block h-5 w-px bg-slate-200"></span>
+
+        <!-- Status -->
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 sm:pb-0" role="group" aria-label="Filtrar por status de resposta">
+          <button data-status="Todas" type="button" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white">
+            Todas
+          </button>
+          <button data-status="Não respondidas" type="button" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Não respondidas
+          </button>
+          <button data-status="Respondidas" type="button" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Respondidas
+          </button>
+        </div>
+      </div>
+
+      <!-- Modo de exibição, Correção imediata e Finalizar -->
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button id="modeSingleBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+            Uma por vez
+          </button>
+          <button id="modeContinuousBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            Lista completa
+          </button>
+        </div>
+
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer select-none transition">
+          <input id="instantFeedbackCheckbox" type="checkbox" class="rounded text-brand-700 focus:ring-brand-600 w-4 h-4 cursor-pointer" />
+          <span>Correção imediata</span>
+        </label>
+
+        <button id="finishExamBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Finalizar e Corrigir Simulado</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA DE MENSAGENS / AVISOS (SEM ALERT) -->
+  <div id="bannerMessageContainer" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden"></div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Painel de Resultado Final (oculto até finalizar) -->
+    <section id="resultsPanel" class="hidden mb-8"></section>
+
+    <!-- Grade Principal: Questões à esquerda, Navegador à direita -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Área das Questões -->
+      <div id="questionsWorkspace" class="lg:col-span-8 xl:col-span-9 space-y-5"></div>
+
+      <!-- Painel Lateral de Navegação -->
+      <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Mapa de Questões</h2>
+            <span id="filteredSummaryBadge" class="text-xs font-semibold text-slate-500">45 exibidas</span>
+          </div>
+
+          <!-- Legenda -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600 mb-3.5 pb-3 border-b border-slate-100">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-brand-600 inline-block"></span> Atual
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-emerald-100 border border-emerald-500 inline-block"></span> Respondida
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-amber-100 border border-amber-500 inline-block"></span> Revisar
+            </span>
+          </div>
+
+          <!-- Grade de números -->
+          <div id="questionNavigatorGrid" class="grid grid-cols-9 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-72 overflow-y-auto custom-scroll pr-0.5"></div>
+
+          <!-- Controles Anterior / Próxima no modo individual -->
+          <div id="singleNavButtons" class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button id="prevQuestionBtn" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+              ← Anterior
+            </button>
+            <button id="nextQuestionBtn" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+              Próxima →
+            </button>
+          </div>
+        </div>
+
+        <!-- Cartão de Dica Rápida -->
+        <div class="bg-brand-50/80 border border-brand-200/80 rounded-2xl p-4 text-xs text-brand-950 space-y-1.5">
+          <p class="font-bold text-brand-900">Como funciona a correção</p>
+          <p class="leading-relaxed text-brand-900/85">
+            As questões objetivas são corrigidas automaticamente com base no gabarito oficial. Nas questões discursivas, você pode escrever sua resposta e comparar com o gabarito comentado e critérios de autochecagem.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Simulado de Língua Portuguesa — Crase, Coordenação e Subordinação</span>
+      <span>45 questões • Objetivas e Discursivas</span>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONFIRMAÇÃO PARA REEMBARALHAR -->
+  <div id="confirmReshuffleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-bold text-slate-900">Reembaralhar todas as questões?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          A ordem das 45 questões e das alternativas será sorteada novamente. Deseja limpar suas respostas atuais ou manter as respostas salvas?
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-end pt-2">
+        <button id="cancelReshuffleBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="reshuffleKeepAnswersBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-100 hover:bg-brand-200 text-brand-900 transition cursor-pointer">
+          Manter respostas
+        </button>
+        <button id="reshuffleClearAnswersBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer">
+          Limpar e reembaralhar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Banco de 45 questões de Língua Portuguesa (Crase, Coordenação e Subordinação).
+     * Inclui questões objetivas (múltipla escolha A-E) e questões discursivas.
+     * Nenhuma questão contém etiqueta ou menção de origem de prova.
+     */
+    const QUESTION_BANK = [
+      {
+        id: 'q01',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Assinale a alternativa em que o uso do acento grave indicativo de crase está INCORRETO:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Referimo-nos àquela funcionária que foi promovida no mês passado.', isCorrect: false },
+          { id: 'opt2', text: 'Os candidatos devem comparecer à partir das oito horas no local da prova.', isCorrect: true },
+          { id: 'opt3', text: 'A reunião foi adiada devido à falta de energia no prédio comercial.', isCorrect: false },
+          { id: 'opt4', text: 'Entregamos os relatórios à diretora antes do encerramento do expediente.', isCorrect: false },
+          { id: 'opt5', text: 'O navio chegou à Bahia durante a madrugada de domingo.', isCorrect: false }
+        ],
+        explanation: 'A alternativa incorreta é a que traz "à partir": não se emprega crase antes de verbo no infinitivo ("partir"), pois a locução correta é "a partir de". Já "àquela" une a preposição "a" ao pronome demonstrativo "aquela"; "à falta" e "à diretora" unem preposição e artigo feminino; e "à Bahia" ocorre porque o topônimo admite artigo definido ("volto da Bahia").'
+      },
+      {
+        id: 'q02',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Indique a alternativa em que o uso do acento grave é FACULTATIVO, conforme a norma-padrão da língua portuguesa:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'A equipe retornou à sua cidade natal após o término do campeonato.', isCorrect: true },
+          { id: 'opt2', text: 'Dirigiu-se à sala de reuniões com extrema pressa e preocupação.', isCorrect: false },
+          { id: 'opt3', text: 'O texto faz alusão à obra clássica de Machado de Assis.', isCorrect: false },
+          { id: 'opt4', text: 'À medida que o tempo passava, a ansiedade do grupo aumentava.', isCorrect: false },
+          { id: 'opt5', text: 'Não me refiro àquela situação ocorrida durante o congresso.', isCorrect: false }
+        ],
+        explanation: 'Diante de pronome possessivo feminino singular ("sua"), o emprego da crase é facultativo ("à sua cidade" ou "a sua cidade"). Em "à sala" e "à obra", a crase é obrigatória; em "à medida que", integra locução conjuntiva proporcional; e em "àquela", ocorre fusão com pronome demonstrativo.'
+      },
+      {
+        id: 'q03',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Preencha adequadamente as lacunas do período abaixo e assinale a alternativa correta:',
+        excerpt: '"Fomos _____ histórica cidade de Ouro Preto e _____ Lisboa no ano passado, mas neste semestre retornaremos _____ casa dos nossos avós."',
+        options: [
+          { id: 'opt1', text: 'à — à — a', isCorrect: false },
+          { id: 'opt2', text: 'a — à — à', isCorrect: false },
+          { id: 'opt3', text: 'a — a — à', isCorrect: false },
+          { id: 'opt4', text: 'à — a — a', isCorrect: true },
+          { id: 'opt5', text: 'a — à — a', isCorrect: false }
+        ],
+        explanation: 'Na primeira lacuna ("à histórica cidade de Ouro Preto"), a presença do adjunto "histórica" determina o substantivo feminino e exige o artigo "a", gerando "à". Na segunda lacuna ("a Lisboa"), o nome de cidade não admite artigo feminino por si só ("volto de Lisboa"). Na terceira lacuna, a sequência correta corresponde à alternativa indicada.'
+      },
+      {
+        id: 'q04',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Assinale a única alternativa em que as orações do período são classificadas exclusivamente como coordenadas assindéticas:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Estudou muito, revisou todo o conteúdo, passou no concurso.', isCorrect: true },
+          { id: 'opt2', text: 'Chegou cedo ao escritório, mas não encontrou o gerente na sala.', isCorrect: false },
+          { id: 'opt3', text: 'Não só organizou o evento, como também apresentou a palestra principal.', isCorrect: false },
+          { id: 'opt4', text: 'Apresse-se, pois o embarque será encerrado em poucos minutos.', isCorrect: false },
+          { id: 'opt5', text: 'Ou você aceita a proposta agora, ou perderá a vaga definitivamente.', isCorrect: false }
+        ],
+        explanation: 'Orações coordenadas assindéticas são ligadas apenas por pontuação (vírgula), sem conjunção coordenativa explícita, como em "Estudou muito, revisou todo o conteúdo, passou no concurso". As demais apresentam conjunções sindéticas (adversativa, aditiva, explicativa e alternativa).'
+      },
+      {
+        id: 'q05',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Avalie as alternativas abaixo e marque aquela em que a conjunção destacada NÃO corresponde à relação de sentido indicada:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Ideia de conclusão — O documento não foi assinado; logo, o contrato ainda não tem validade.', isCorrect: false },
+          { id: 'opt2', text: 'Ideia de oposição — Treinou durante meses, portanto não venceu a corrida.', isCorrect: true },
+          { id: 'opt3', text: 'Ideia de alternância — Ora reclama do excesso de trabalho, ora pede mais tarefas.', isCorrect: false },
+          { id: 'opt4', text: 'Ideia de explicação — Diminua a velocidade, que a pista está escorregadia.', isCorrect: false },
+          { id: 'opt5', text: 'Ideia de adição — Não compareceu à reunião nem justificou sua ausência.', isCorrect: false }
+        ],
+        explanation: 'A conjunção "portanto" exprime conclusão, e não oposição. Para indicar oposição ou contraste, empregam-se conectivos como "mas", "porém", "contudo", "todavia" ou "entretanto".'
+      },
+      {
+        id: 'q06',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Assinale a alternativa em que a conjunção "pois" apresenta valor CONCLUSIVO, e não explicativo:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Não saia sem guarda-chuva, pois a previsão indica tempestade.', isCorrect: false },
+          { id: 'opt2', text: 'Ele certamente foi aprovado, pois seu nome consta na lista oficial.', isCorrect: false },
+          { id: 'opt3', text: 'Não compareceu à entrevista; perdeu, pois, a grande oportunidade.', isCorrect: true },
+          { id: 'opt4', text: 'Fale mais baixo, pois as crianças já estão dormindo no quarto.', isCorrect: false },
+          { id: 'opt5', text: 'Devemos economizar recursos, pois o orçamento deste ano será restrito.', isCorrect: false }
+        ],
+        explanation: 'Quando "pois" aparece posposto ao verbo ("perdeu, pois") e intercalado entre vírgulas, assume sentido conclusivo (equivalente a "portanto"). Anteposto à oração, introduz explicação ou justificativa.'
+      },
+      {
+        id: 'q07',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Analise o período: "O livro que comprei na feira literária aborda questões sociais profundas." A oração "que comprei na feira literária" classifica-se como:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Oração subordinada substantiva objetiva direta.', isCorrect: false },
+          { id: 'opt2', text: 'Oração subordinada adjetiva explicativa.', isCorrect: false },
+          { id: 'opt3', text: 'Oração subordinada adjetiva restritiva.', isCorrect: true },
+          { id: 'opt4', text: 'Oração subordinada substantiva completiva nominal.', isCorrect: false },
+          { id: 'opt5', text: 'Oração coordenada sindética explicativa.', isCorrect: false }
+        ],
+        explanation: 'O pronome relativo "que" retoma o substantivo "livro" e introduz uma oração sem vírgulas que delimita/restringe a qual livro o enunciado se refere: oração subordinada adjetiva restritiva.'
+      },
+      {
+        id: 'q08',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Assinale a alternativa em que a pontuação altera o sentido do período, transformando uma oração adjetiva restritiva em explicativa:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Os alunos que entregaram o trabalho no prazo receberam nota máxima.', isCorrect: false },
+          { id: 'opt2', text: 'A empresa contratou profissionais que dominam idiomas estrangeiros.', isCorrect: false },
+          { id: 'opt3', text: 'Os políticos, que são honestos, merecem o apoio da população.', isCorrect: true },
+          { id: 'opt4', text: 'Li todos os artigos que você enviou por e-mail ontem à noite.', isCorrect: false },
+          { id: 'opt5', text: 'O filme que assistimos no cinema ganhou vários prêmios internacionais.', isCorrect: false }
+        ],
+        explanation: 'Em "Os políticos, que são honestos, merecem o apoio da população", as vírgulas tornam a oração adjetiva explicativa, estendendo o atributo a todo o conjunto referido; sem vírgulas, restringiria apenas aos políticos honestos.'
+      },
+      {
+        id: 'q09',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'No período "É fundamental que todos participem das decisões da empresa", a oração "que todos participem das decisões da empresa" exerce a função sintática de sujeito da oração principal, classificando-se como:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Oração subordinada substantiva subjetiva.', isCorrect: true },
+          { id: 'opt2', text: 'Oração subordinada substantiva predicativa.', isCorrect: false },
+          { id: 'opt3', text: 'Oração subordinada substantiva objetiva direta.', isCorrect: false },
+          { id: 'opt4', text: 'Oração subordinada adjetiva restritiva.', isCorrect: false },
+          { id: 'opt5', text: 'Oração subordinada substantiva apositiva.', isCorrect: false }
+        ],
+        explanation: 'A oração principal ("É fundamental") apresenta verbo de ligação + predicativo ("fundamental") e tem como sujeito oracional "que todos participem das decisões da empresa" (substantiva subjetiva).'
+      },
+      {
+        id: 'q10',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Assinale a alternativa que apresenta uma oração subordinada substantiva completiva nominal:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Desejo apenas uma coisa: que você alcance todos os seus objetivos.', isCorrect: false },
+          { id: 'opt2', text: 'O problema é que ninguém assumiu a responsabilidade pelo erro.', isCorrect: false },
+          { id: 'opt3', text: 'Todos sabiam que a viagem seria cancelada devido ao mau tempo.', isCorrect: false },
+          { id: 'opt4', text: 'Temos plena convicção de que o projeto será aprovado pela diretoria.', isCorrect: true },
+          { id: 'opt5', text: 'Lembre-se de que o prazo de inscrição termina amanhã às dezoito horas.', isCorrect: false }
+        ],
+        explanation: 'A oração "de que o projeto será aprovado pela diretoria" completa o sentido do substantivo abstrato "convicção" com auxílio da preposição "de", sendo subordinada substantiva completiva nominal.'
+      },
+      {
+        id: 'q11',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Assinale a única alternativa em que as orações do período são classificadas exclusivamente como coordenadas assindéticas:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Ora lia um livro de romance, ora assistia a um filme antigo.', isCorrect: false },
+          { id: 'opt2', text: 'Fale baixo, pois as crianças já estão dormindo no quarto.', isCorrect: false },
+          { id: 'opt3', text: 'Estudou muito, revisou o conteúdo, passou no concurso.', isCorrect: true },
+          { id: 'opt4', text: 'O time jogou bem, mas não conseguiu a vitória esperada.', isCorrect: false },
+          { id: 'opt5', text: 'Releia o texto ou entregue o rascunho agora.', isCorrect: false }
+        ],
+        explanation: 'As orações "Estudou muito", "revisou o conteúdo" e "passou no concurso" estão justapostas apenas por vírgulas, sem conectivo coordenativo: são coordenadas assindéticas.'
+      },
+      {
+        id: 'q12',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Avalie as alternativas abaixo e marque aquela em que a conjunção destacada NÃO corresponde à relação de sentido indicada:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Ideia de conclusão — O trânsito estava intenso; chegamos, logo, atrasados.', isCorrect: false },
+          { id: 'opt2', text: 'Ideia de explicação — Leve o guarda-chuva, que o céu está muito nublado.', isCorrect: false },
+          { id: 'opt3', text: 'Ideia de adição — Não só leu o livro todo, mas também fez um resumo.', isCorrect: false },
+          { id: 'opt4', text: 'Ideia de oposição — Treinou durante meses, portanto não venceu a corrida.', isCorrect: true },
+          { id: 'opt5', text: 'Ideia de alternância — Ou revisa hoje, ou acumula matéria para amanhã.', isCorrect: false }
+        ],
+        explanation: '"Portanto" indica conclusão, não oposição. As demais relações (conclusão com "logo", explicação com "que", adição com "não só... mas também" e alternância com "ou... ou") correspondem ao valor semântico indicado.'
+      },
+      {
+        id: 'q13',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Assinale a alternativa em que o uso do acento grave indicativo de crase está CORRETO, de acordo com a norma-padrão:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'O palestrante começou à falar sobre as mudanças climáticas logo no início do evento.', isCorrect: false },
+          { id: 'opt2', text: 'Entregamos os convites à todos os participantes da conferência anual.', isCorrect: false },
+          { id: 'opt3', text: 'A empresa passou a oferecer atendimento presencial de segunda à sexta-feira.', isCorrect: false },
+          { id: 'opt4', text: 'O regulamento refere-se àquelas normas aprovadas na última assembleia.', isCorrect: true },
+          { id: 'opt5', text: 'O atleta dedicou a vitória à cada membro da sua equipe técnica.', isCorrect: false }
+        ],
+        explanation: 'O verbo "referir-se" exige preposição "a", que se funde ao "a" inicial do pronome demonstrativo "aquelas", formando "àquelas". Não ocorre crase antes de verbo no infinitivo ("falar"), pronomes indefinidos ("todos", "cada") nem na correlação "de segunda a sexta-feira".'
+      },
+      {
+        id: 'q14',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Analise o período a seguir: "Não apenas concluiu o curso técnico com excelência, mas também conquistou uma vaga na maior empresa do setor." A segunda oração estabelece uma relação de:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Oposição, pois contraria a ideia apresentada na primeira oração.', isCorrect: false },
+          { id: 'opt2', text: 'Adição, pois soma um segundo fato ao que foi expresso anteriormente.', isCorrect: true },
+          { id: 'opt3', text: 'Conclusão, pois encerra o raciocínio iniciado na primeira oração.', isCorrect: false },
+          { id: 'opt4', text: 'Alternância, pois apresenta duas possibilidades excludentes entre si.', isCorrect: false },
+          { id: 'opt5', text: 'Explicação, pois justifica o motivo pelo qual o curso foi concluído.', isCorrect: false }
+        ],
+        explanation: 'A locução correlativa "não apenas... mas também" soma uma segunda realização à primeira, expressando adição.'
+      },
+      {
+        id: 'q15',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'No período "A verdade é que ninguém esperava uma mudança tão rápida no cronograma", a oração "que ninguém esperava uma mudança tão rápida no cronograma" classifica-se como:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Oração subordinada substantiva predicativa.', isCorrect: true },
+          { id: 'opt2', text: 'Oração subordinada substantiva subjetiva.', isCorrect: false },
+          { id: 'opt3', text: 'Oração subordinada adjetiva explicativa.', isCorrect: false },
+          { id: 'opt4', text: 'Oração subordinada adjetiva restritiva.', isCorrect: false },
+          { id: 'opt5', text: 'Oração subordinada substantiva objetiva indireta.', isCorrect: false }
+        ],
+        explanation: 'Após o sujeito ("A verdade") e o verbo de ligação ("é"), a oração funciona como predicativo do sujeito, sendo subordinada substantiva predicativa.'
+      },
+      {
+        id: 'q16',
+        type: 'discursive',
+        topic: 'Crase',
+        prompt: 'Observe os dois períodos a seguir e responda: qual deles está gramaticalmente correto segundo a norma-padrão e por que o acento grave é obrigatório nesse contexto (considerando regência verbal e artigo definido)?',
+        excerpt: '• Período I: "Os gerentes entregaram os relatórios a diretora da empresa."\n• Período II: "Os gerentes entregaram os relatórios à diretora da empresa."',
+        modelAnswer: 'O Período II está correto. O verbo "entregar" é bitransitivo (transitivo direto e indireto): exige objeto direto ("os relatórios") e objeto indireto introduzido pela preposição "a". Como "diretora" é substantivo feminino determinado pelo artigo definido "a", ocorre a fusão (crase) da preposição "a" com o artigo "a", resultando em "à".',
+        checklist: [
+          'Identificou o Período II como o correto.',
+          'Mencionou a regência do verbo "entregar" com a preposição "a".',
+          'Explicou a presença/fusão do artigo definido feminino "a" diante de "diretora".'
+        ],
+        explanation: 'A crase em "à diretora" resulta da união da preposição "a" (exigida pelo complemento indireto de "entregar") com o artigo definido "a" (que determina "diretora").'
+      },
+      {
+        id: 'q17',
+        type: 'discursive',
+        topic: 'Crase',
+        prompt: 'Explique por que o emprego do acento grave não ocorre na primeira frase, mas passa a ser obrigatório quando o enunciado é reescrito com o adjunto antes do nome da cidade.',
+        excerpt: '• Frase 1: "Viajaremos a Curitiba no próximo feriado."\n• Frase 2: "Viajaremos à acolhedora Curitiba no próximo feriado."',
+        modelAnswer: 'O nome de cidade "Curitiba", isoladamente, não exige artigo definido feminino ("Viajaremos a Curitiba" / "Viemos de Curitiba"), motivo pelo qual não há crase na Frase 1. Na Frase 2, a presença do modificador "acolhedora" determina o topônimo e faz surgir o artigo definido feminino "a", que se funde à preposição "a" regida pelo verbo "viajar", tornando a crase obrigatória ("à acolhedora Curitiba").',
+        checklist: [
+          'Explicou que "Curitiba" sem modificador não exige artigo feminino.',
+          'Apontou que o adjunto "acolhedora" exige o artigo definido "a".',
+          'Indicou a fusão da preposição "a" com o artigo "a" na Frase 2.'
+        ],
+        explanation: 'A especificação do nome de lugar por meio de um termo modificador ("acolhedora") obriga a presença do artigo feminino "a", gerando "à".'
+      },
+      {
+        id: 'q18',
+        type: 'discursive',
+        topic: 'Coordenação',
+        prompt: 'Classifique sintaticamente a oração iniciada pela conjunção "pois" em cada período e explique como a posição da conjunção e a pontuação interferem no seu valor semântico.',
+        excerpt: '• Período I: "Não saia sem agasalho, pois a temperatura caiu drasticamente."\n• Período II: "Não estudou para a avaliação; obteve, pois, um resultado insatisfatório."',
+        modelAnswer: 'No Período I, "pois a temperatura caiu drasticamente" é oração coordenada sindética explicativa: "pois" vem anteposto à oração e apresenta a justificativa/explicação para o conselho dado. No Período II, "obteve, pois, um resultado insatisfatório" é oração coordenada sindética conclusiva: "pois" aparece posposto ao verbo e intercalado entre vírgulas, indicando conclusão/consequência lógica do fato anterior.',
+        checklist: [
+          'Classificou a oração do Período I como coordenada sindética explicativa.',
+          'Classificou a oração do Período II como coordenada sindética conclusiva.',
+          'Explicou o efeito da anteposição (explicação) vs. posposição entre vírgulas (conclusão).'
+        ],
+        explanation: 'Posicionado antes do verbo, "pois" costuma introduzir explicação; posposto ao verbo e entre vírgulas, indica conclusão.'
+      },
+      {
+        id: 'q19',
+        type: 'discursive',
+        topic: 'Subordinação',
+        prompt: 'Classifique a oração iniciada por "que" em cada frase e explique a diferença de sentido provocada pelo emprego das vírgulas na segunda frase.',
+        excerpt: '• Frase A: "Os funcionários que cumpriram as metas receberão uma bonificação salarial."\n• Frase B: "Os funcionários, que cumpriram as metas, receberão uma bonificação salarial."',
+        modelAnswer: 'Na Frase A, "que cumpriram as metas" é oração subordinada adjetiva restritiva (sem vírgulas), restringindo o conjunto: apenas os funcionários que bateram as metas receberão a bonificação. Na Frase B, "que cumpriram as metas" é oração subordinada adjetiva explicativa (entre vírgulas), acrescentando um esclarecimento sobre a totalidade dos funcionários mencionados, indicando que todos cumpriram as metas e todos receberão o benefício.',
+        checklist: [
+          'Classificou a oração da Frase A como subordinada adjetiva restritiva.',
+          'Classificou a oração da Frase B como subordinada adjetiva explicativa.',
+          'Explicou que as vírgulas generalizam/explicam o todo, enquanto a ausência delimita parte do grupo.'
+        ],
+        explanation: 'Sem vírgulas, há restrição de sentido; entre vírgulas, há explicação/generalização referente ao termo antecedente.'
+      },
+      {
+        id: 'q20',
+        type: 'discursive',
+        topic: 'Subordinação',
+        prompt: 'Embora ambas as orações destacadas sejam introduzidas por "de que", elas têm classificações sintáticas diferentes. Classifique cada uma e justifique a diferença com base na classe gramatical do termo ao qual se ligam na oração principal.',
+        excerpt: '• Período I: "A equipe precisa de que todos colaborem com o projeto."\n• Período II: "A equipe tem necessidade de que todos colaborem com o projeto."',
+        modelAnswer: 'No Período I, "de que todos colaborem com o projeto" é oração subordinada substantiva objetiva indireta, pois completa o sentido de um verbo transitivo indireto ("precisa"). No Período II, "de que todos colaborem com o projeto" é oração subordinada substantiva completiva nominal, pois completa o sentido de um substantivo abstrato ("necessidade").',
+        checklist: [
+          'Classificou a oração do Período I como substantiva objetiva indireta.',
+          'Classificou a oração do Período II como substantiva completiva nominal.',
+          'Justificou pela ligação a verbo ("precisa") no Período I e a nome/substantivo ("necessidade") no Período II.'
+        ],
+        explanation: 'Complemento oracional preposicionado ligado a verbo é objeto indireto; ligado a nome, é completivo nominal.'
+      },
+      {
+        id: 'q21',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Em qual das alternativas o emprego do acento grave diante de indicação de horas está de acordo com a norma culta?',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'A aula de Língua Portuguesa terá início à partir das 7h30.', isCorrect: false },
+          { id: 'opt2', text: 'O simulado será encerrado às 11h45 pontualmente.', isCorrect: true },
+          { id: 'opt3', text: 'A biblioteca funciona de segunda à sexta, até às 18h.', isCorrect: false },
+          { id: 'opt4', text: 'Chegaremos à cerca de dez minutos do início da palestra.', isCorrect: false },
+          { id: 'opt5', text: 'A reunião ficou marcada para à tarde, após o recreio.', isCorrect: false }
+        ],
+        explanation: 'Na indicação de horas determinadas ("às 11h45"), ocorre crase pela fusão da preposição "a" com o artigo definido feminino plural "as".'
+      },
+      {
+        id: 'q22',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Assinale a frase em que há erro no emprego do acento indicativo de crase:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'O estudante obedeceu às orientações do professor.', isCorrect: false },
+          { id: 'opt2', text: 'A turma foi à feira de ciências no turno da manhã.', isCorrect: false },
+          { id: 'opt3', text: 'Os atletas voltaram à quadra após o intervalo.', isCorrect: false },
+          { id: 'opt4', text: 'O escritor dedicou o novo livro à autoras contemporâneas.', isCorrect: true },
+          { id: 'opt5', text: 'Referimo-nos àquela redação sobre cidadania.', isCorrect: false }
+        ],
+        explanation: 'Em "à autoras contemporâneas", há erro de emprego do acento grave diante de substantivo feminino plural sem artigo determinado ("a autoras" no sentido genérico ou "às autoras" com artigo definido). As demais frases estão adequadas.'
+      },
+      {
+        id: 'q23',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Marque a alternativa em que a expressão destacada exige obrigatoriamente o acento grave:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Os alunos caminharam a pé até a parada de ônibus.', isCorrect: false },
+          { id: 'opt2', text: 'O trabalho foi entregue às pressas antes do sinal.', isCorrect: true },
+          { id: 'opt3', text: 'A prova ocorreu a distância em caráter excepcional.', isCorrect: false },
+          { id: 'opt4', text: 'Eles conversaram frente a frente sobre o projeto.', isCorrect: false },
+          { id: 'opt5', text: 'O texto foi redigido a lápis no rascunho.', isCorrect: false }
+        ],
+        explanation: '"Às pressas" é locução adverbial feminina que recebe acento grave conforme a norma-padrão. Expressões como "a pé" e "a lápis" não levam acento grave.'
+      },
+      {
+        id: 'q24',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Complete corretamente: "A aluna assistiu _____ peça teatral e depois respondeu _____ perguntas do debate."',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'a — a', isCorrect: false },
+          { id: 'opt2', text: 'à — às', isCorrect: true },
+          { id: 'opt3', text: 'à — as', isCorrect: false },
+          { id: 'opt4', text: 'a — às', isCorrect: false },
+          { id: 'opt5', text: 'às — à', isCorrect: false }
+        ],
+        explanation: 'No sentido de "presenciar", "assistir" rege a preposição "a", que se junta ao artigo "a" ("à peça"). "Responder" a perguntas também exige a preposição "a", unindo-se ao artigo "as" ("às perguntas").'
+      },
+      {
+        id: 'q25',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Assinale a alternativa em que a ausência de crase está correta:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Entreguei o formulário a ela ontem à tarde.', isCorrect: true },
+          { id: 'opt2', text: 'A diretora pediu atenção a equipe pedagógica.', isCorrect: false },
+          { id: 'opt3', text: 'Fomos a escola no sábado letivo.', isCorrect: false },
+          { id: 'opt4', text: 'O técnico dirigiu-se a arquibancada.', isCorrect: false },
+          { id: 'opt5', text: 'Ele se referiu a proposta aprovada.', isCorrect: false }
+        ],
+        explanation: 'Diante do pronome pessoal do caso reto "ela", não há crase ("a ela"), pois pronomes pessoais retos não são precedidos de artigo definido.'
+      },
+      {
+        id: 'q26',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Qual alternativa preenche adequadamente a lacuna? "Não demos importância _____ que foi comentado no corredor."',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'àquilo', isCorrect: true },
+          { id: 'opt2', text: 'aquilo', isCorrect: false },
+          { id: 'opt3', text: 'aonde', isCorrect: false },
+          { id: 'opt4', text: 'àquela', isCorrect: false },
+          { id: 'opt5', text: 'àqueles', isCorrect: false }
+        ],
+        explanation: 'Quem dá importância dá importância "a" algo. A preposição "a" funde-se ao pronome demonstrativo "aquilo", formando "àquilo".'
+      },
+      {
+        id: 'q27',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Em "Enviei o convite _____ Mariana por mensagem", a norma gramatical estabelece que:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'apenas "a" é possível, pois nomes de pessoa nunca levam crase.', isCorrect: false },
+          { id: 'opt2', text: 'apenas "à" é possível, pois todo nome feminino exige artigo.', isCorrect: false },
+          { id: 'opt3', text: '"à" ou "a" são possíveis, pois o uso do artigo antes de prenome feminino é facultativo.', isCorrect: true },
+          { id: 'opt4', text: 'apenas "às" é possível, por concordância com "convite".', isCorrect: false },
+          { id: 'opt5', text: 'apenas "há" é possível, por indicar tempo passado.', isCorrect: false }
+        ],
+        explanation: 'Diante de prenome feminino ("Mariana"), o emprego do artigo definido é facultativo; portanto, admitem-se tanto "à Mariana" quanto "a Mariana".'
+      },
+      {
+        id: 'q28',
+        type: 'objective',
+        topic: 'Crase',
+        prompt: 'Assinale a alternativa que completa corretamente: "_____ dois meses não chovia tanto; saímos de casa _____ pouco, logo após o almoço."',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'À — há', isCorrect: false },
+          { id: 'opt2', text: 'Há — a', isCorrect: true },
+          { id: 'opt3', text: 'A — há', isCorrect: false },
+          { id: 'opt4', text: 'Há — à', isCorrect: false },
+          { id: 'opt5', text: 'À — a', isCorrect: false }
+        ],
+        explanation: 'Na primeira lacuna, "há" indica tempo decorrido (equivale a "faz"). Na segunda, "a pouco" indica proximidade temporal com a preposição "a".'
+      },
+      {
+        id: 'q29',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'No período "A chuva caiu forte durante a tarde, todavia o desfile não foi cancelado", a conjunção "todavia" introduz uma oração coordenada sindética:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'aditiva.', isCorrect: false },
+          { id: 'opt2', text: 'adversativa.', isCorrect: true },
+          { id: 'opt3', text: 'conclusiva.', isCorrect: false },
+          { id: 'opt4', text: 'explicativa.', isCorrect: false },
+          { id: 'opt5', text: 'alternativa.', isCorrect: false }
+        ],
+        explanation: '"Todavia" é conjunção coordenativa adversativa (assim como "mas", "porém" e "contudo"), indicando contraste ou quebra de expectativa.'
+      },
+      {
+        id: 'q30',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Assinale o período que contém orações coordenadas sindéticas alternativas:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Ele leu o edital e fez a inscrição.', isCorrect: false },
+          { id: 'opt2', text: 'Quer chova, quer faça sol, treinaremos no pátio.', isCorrect: true },
+          { id: 'opt3', text: 'O sinal tocou, portanto devemos voltar à sala.', isCorrect: false },
+          { id: 'opt4', text: 'Estude com calma, pois a prova exige atenção.', isCorrect: false },
+          { id: 'opt5', text: 'Tentou várias vezes, mas não acertou o cálculo.', isCorrect: false }
+        ],
+        explanation: 'A correlação "quer... quer..." (assim como "ou... ou..." e "ora... ora...") expressa alternância entre possibilidades.'
+      },
+      {
+        id: 'q31',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Em "O aluno não entregou o resumo nem trouxe o livro didático", o termo "nem" funciona como conjunção coordenativa:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'adversativa de oposição.', isCorrect: false },
+          { id: 'opt2', text: 'conclusiva de consequência.', isCorrect: false },
+          { id: 'opt3', text: 'aditiva, somando uma ideia negativa a outra.', isCorrect: true },
+          { id: 'opt4', text: 'explicativa de justificativa.', isCorrect: false },
+          { id: 'opt5', text: 'alternativa de exclusão.', isCorrect: false }
+        ],
+        explanation: 'Equivalendo a "e não", "nem" atua como conjunção coordenativa sindética aditiva.'
+      },
+      {
+        id: 'q32',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Em qual das frases a seguir há um período composto por coordenação sindética explicativa?',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Faltou à aula porque estava gripado.', isCorrect: false },
+          { id: 'opt2', text: 'Vista o casaco, que está ventando muito.', isCorrect: true },
+          { id: 'opt3', text: 'Como choveu bastante, o jogo foi adiado.', isCorrect: false },
+          { id: 'opt4', text: 'A rua ficou alagada à medida que a chuva aumentava.', isCorrect: false },
+          { id: 'opt5', text: 'Estudou tanto que gabaritou a avaliação.', isCorrect: false }
+        ],
+        explanation: 'Em "Vista o casaco, que está ventando muito", "que" (= pois) introduz uma justificação para a ordem expressa na oração anterior: coordenação sindética explicativa.'
+      },
+      {
+        id: 'q33',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Identifique a alternativa em que a oração final expressa conclusão a partir da anterior:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Ou você revisa o texto, ou perderá pontos na clareza.', isCorrect: false },
+          { id: 'opt2', text: 'O prazo terminou ontem; não podemos mais aceitar envios, portanto.', isCorrect: true },
+          { id: 'opt3', text: 'Não só resolveu os exercícios, como também ajudou os colegas.', isCorrect: false },
+          { id: 'opt4', text: 'A proposta era interessante, contudo exigia mais recursos.', isCorrect: false },
+          { id: 'opt5', text: 'Apresse-se, pois o ônibus já está chegando.', isCorrect: false }
+        ],
+        explanation: '"Portanto" apresenta a conclusão decorrente do fato de o prazo ter terminado.'
+      },
+      {
+        id: 'q34',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Analise: "A equipe treinou bastante, mas os atletas que se lesionaram não puderam jogar." Nesse período, observa-se:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'apenas orações coordenadas assindéticas.', isCorrect: false },
+          { id: 'opt2', text: 'coordenação adversativa ("mas") combinada com oração subordinada adjetiva restritiva ("que se lesionaram").', isCorrect: true },
+          { id: 'opt3', text: 'apenas uma oração absoluta sem conectivos.', isCorrect: false },
+          { id: 'opt4', text: 'oração subordinada substantiva subjetiva e conjunção alternativa.', isCorrect: false },
+          { id: 'opt5', text: 'ausência de verbos na segunda metade do período.', isCorrect: false }
+        ],
+        explanation: 'Há oposição coordenada introduzida por "mas" e subordinação adjetiva restritiva introduzida pelo pronome relativo "que" ("que se lesionaram").'
+      },
+      {
+        id: 'q35',
+        type: 'objective',
+        topic: 'Coordenação',
+        prompt: 'Assinale a alternativa em que o conectivo destacado indica contraste ou ressalva:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'O texto estava extenso; entretanto, apresentava ótima organização.', isCorrect: true },
+          { id: 'opt2', text: 'A turma leu o capítulo e debateu o tema.', isCorrect: false },
+          { id: 'opt3', text: 'Logo cedo, os alunos chegaram à escola.', isCorrect: false },
+          { id: 'opt4', text: 'Ora sorria, ora parecia pensativo.', isCorrect: false },
+          { id: 'opt5', text: 'Assim que chegou, cumprimentou a todos.', isCorrect: false }
+        ],
+        explanation: '"Entretanto" é conjunção coordenativa adversativa, marcando ressalva em relação à extensão do texto.'
+      },
+      {
+        id: 'q36',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'No período "A professora deseja que todos compreendam a diferença entre coordenação e subordinação", a oração subordinada é:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'substantiva objetiva direta, funcionando como complemento direto do verbo "deseja".', isCorrect: true },
+          { id: 'opt2', text: 'adjetiva explicativa, pois vem entre vírgulas.', isCorrect: false },
+          { id: 'opt3', text: 'substantiva subjetiva, pois funciona como sujeito de "deseja".', isCorrect: false },
+          { id: 'opt4', text: 'substantiva apositiva, pois explica um termo anterior com dois-pontos.', isCorrect: false },
+          { id: 'opt5', text: 'coordenada sindética conclusiva.', isCorrect: false }
+        ],
+        explanation: 'O verbo transitivo direto "deseja" tem como objeto direto a oração substantiva objetiva direta "que todos compreendam..."'
+      },
+      {
+        id: 'q37',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Qual alternativa apresenta uma oração subordinada substantiva apositiva?',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'É necessário que todos cheguem no horário.', isCorrect: false },
+          { id: 'opt2', text: 'Só queremos uma coisa: que a paz reine na turma.', isCorrect: true },
+          { id: 'opt3', text: 'O resultado foi que a equipe venceu por dois gols.', isCorrect: false },
+          { id: 'opt4', text: 'Temos certeza de que faremos uma boa prova.', isCorrect: false },
+          { id: 'opt5', text: 'A escola que estudamos fica perto do parque.', isCorrect: false }
+        ],
+        explanation: 'A oração "que a paz reine na turma" funciona como aposto explicativo/especificador do substantivo "coisa", separada por dois-pontos.'
+      },
+      {
+        id: 'q38',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Assinale a alternativa que contém uma oração subordinada substantiva objetiva indireta:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'O diretor comunicou que haverá reunião.', isCorrect: false },
+          { id: 'opt2', text: 'Os alunos duvidaram de que a notícia fosse verdadeira.', isCorrect: true },
+          { id: 'opt3', text: 'A dúvida era se todos haviam entendido.', isCorrect: false },
+          { id: 'opt4', text: 'O livro que li falava sobre história.', isCorrect: false },
+          { id: 'opt5', text: 'Convém que revisemos o conteúdo.', isCorrect: false }
+        ],
+        explanation: 'O verbo "duvidar" rege a preposição "de" ("duvidar de algo"), tornando "de que a notícia fosse verdadeira" uma oração subordinada substantiva objetiva indireta.'
+      },
+      {
+        id: 'q39',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Em "A Língua Portuguesa, que é um patrimônio cultural riquíssimo, merece estudo atento", a oração entre vírgulas é:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'subordinada adjetiva explicativa.', isCorrect: true },
+          { id: 'opt2', text: 'subordinada adjetiva restritiva.', isCorrect: false },
+          { id: 'opt3', text: 'subordinada substantiva predicativa.', isCorrect: false },
+          { id: 'opt4', text: 'coordenada sindética adversativa.', isCorrect: false },
+          { id: 'opt5', text: 'subordinada substantiva subjetiva.', isCorrect: false }
+        ],
+        explanation: 'Introduzida pelo pronome relativo "que" e isolada por vírgulas, a oração acrescenta explicação não restritiva sobre "A Língua Portuguesa".'
+      },
+      {
+        id: 'q40',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Identifique a oração subordinada substantiva subjetiva no período: "Importa que cada estudante revise suas respostas com calma."',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: '"Importa"', isCorrect: false },
+          { id: 'opt2', text: '"que cada estudante revise suas respostas com calma"', isCorrect: true },
+          { id: 'opt3', text: '"suas respostas com calma"', isCorrect: false },
+          { id: 'opt4', text: '"cada estudante"', isCorrect: false },
+          { id: 'opt5', text: '"com calma"', isCorrect: false }
+        ],
+        explanation: 'A oração "que cada estudante revise suas respostas com calma" exerce a função de sujeito de "Importa".'
+      },
+      {
+        id: 'q41',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'No período "O autor cujas crônicas lemos hoje escreve sobre o cotidiano urbano", a oração "cujas crônicas lemos hoje" classifica-se como:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'subordinada adjetiva restritiva.', isCorrect: true },
+          { id: 'opt2', text: 'subordinada substantiva completiva nominal.', isCorrect: false },
+          { id: 'opt3', text: 'coordenada sindética explicativa.', isCorrect: false },
+          { id: 'opt4', text: 'subordinada substantiva predicativa.', isCorrect: false },
+          { id: 'opt5', text: 'oração absoluta.', isCorrect: false }
+        ],
+        explanation: 'O pronome relativo "cujas" retoma "autor" e introduz uma oração subordinada adjetiva restritiva sem vírgulas.'
+      },
+      {
+        id: 'q42',
+        type: 'objective',
+        topic: 'Subordinação',
+        prompt: 'Assinale a alternativa em que a oração subordinada exerce a função de predicativo do sujeito:',
+        excerpt: null,
+        options: [
+          { id: 'opt1', text: 'Nosso objetivo é que todos alcancem bom desempenho.', isCorrect: true },
+          { id: 'opt2', text: 'Sabemos que o prazo será cumprido.', isCorrect: false },
+          { id: 'opt3', text: 'O aluno que faltou pediu o material.', isCorrect: false },
+          { id: 'opt4', text: 'É urgente que a medida seja adotada.', isCorrect: false },
+          { id: 'opt5', text: 'Temos medo de que chova durante a saída.', isCorrect: false }
+        ],
+        explanation: 'Após o verbo de ligação "é", a oração "que todos alcancem bom desempenho" funciona como predicativo do sujeito ("Nosso objetivo").'
+      },
+      {
+        id: 'q43',
+        type: 'discursive',
+        topic: 'Crase',
+        prompt: 'Explique por que ocorre crase na expressão "à moda" em "O prato foi preparado à moda da casa", mesmo quando a palavra "moda" vem subentendida em "Escreveu crônicas à Machado de Assis".',
+        excerpt: null,
+        modelAnswer: 'Na locução "à moda de", ocorre crase por convenção da norma culta. Quando o substantivo "moda" fica subentendido ("à Machado de Assis", equivalendo a "à moda de Machado de Assis"), mantém-se o acento grave em "à" para indicar essa expressão elíptica.',
+        checklist: [
+          'Reconheceu a locução "à moda de" como geradora de crase.',
+          'Explicou que ocorre elipse/subentendimento da palavra "moda".',
+          'Indicou a manutenção do acento grave diante da referência tomada como modelo.'
+        ],
+        explanation: 'Mesmo com a omissão de "moda", a expressão subentendida ("à moda de") mantém o acento grave.'
+      },
+      {
+        id: 'q44',
+        type: 'discursive',
+        topic: 'Coordenação',
+        prompt: 'No período "O grupo não apenas pesquisou as fontes históricas, mas também produziu um seminário completo", identifique a classificação da segunda oração e explique o papel do conectivo empregado.',
+        excerpt: null,
+        modelAnswer: 'A segunda oração ("mas também produziu um seminário completo") é coordenada sindética aditiva. Embora isoladamente "mas" seja conjunção adversativa, na estrutura correlativa "não apenas... mas também" ele assume valor aditivo, somando uma segunda realização relevante à primeira.',
+        checklist: [
+          'Classificou a segunda oração como coordenada sindética aditiva.',
+          'Identificou a estrutura correlativa "não apenas... mas também".',
+          'Explicou que o conectivo soma ideias em vez de opô-las.'
+        ],
+        explanation: 'Em "não apenas... mas também", a relação estabelecida entre as orações é de adição.'
+      },
+      {
+        id: 'q45',
+        type: 'discursive',
+        topic: 'Subordinação',
+        prompt: 'Compare as duas orações destacadas a seguir, explique a classificação sintática de cada uma e indique como diferenciar uma substantiva completiva nominal de uma substantiva apositiva.',
+        excerpt: '• Frase 1: "Tenho certeza de que a equipe vencerá."\n• Frase 2: "A notícia de que a equipe venceu animou a todos."',
+        modelAnswer: 'Na Frase 1, "de que a equipe vencerá" é oração subordinada substantiva completiva nominal, pois completa o sentido do substantivo abstrato "certeza" com preposição regida ("de"). Na Frase 2, "de que a equipe venceu" é oração subordinada substantiva apositiva, pois esclarece/explica o conteúdo de "notícia" atuando como aposto. Para diferenciar, observa-se se a oração apenas completa uma exigência de sentido do nome (completiva nominal) ou se explica/detalha o referente de modo apositivo (apositiva).',
+        checklist: [
+          'Classificou a oração da Frase 1 como substantiva completiva nominal.',
+          'Classificou a oração da Frase 2 como substantiva apositiva.',
+          'Apresentou critério claro de diferenciação entre completiva nominal e apositiva.'
+        ],
+        explanation: 'A completiva nominal completa um nome com preposição exigida; a apositiva funciona como aposto que detalha ou explica o termo antecedente.'
+      }
+    ];
+
+    /**
+     * Embaralha um array usando o algoritmo Fisher-Yates sem mutar o original.
+     */
+    function shuffleArray(items) {
+      const copy = items.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Escapa caracteres HTML para evitar problemas de renderização.
+     */
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Formata segundos em HH:MM:SS.
+     */
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      return [hrs, mins, secs].map(n => String(n).padStart(2, '0')).join(':');
+    }
+
+    /**
+     * Estado central da aplicação.
+     */
+    const appState = {
+      questions: [],
+      topicFilter: 'Todas',
+      statusFilter: 'Todas',
+      viewMode: 'single', // 'single' | 'continuous'
+      currentIndex: 0, // Índice dentro da lista filtrada atual
+      instantFeedback: false,
+      isSubmitted: false,
+      reviewFilter: 'all', // 'all' | 'errors'
+      answers: {}, // { [questionId]: { selectedOptionId?: string, text?: string, selfChecked?: boolean } }
+      flagged: {}, // { [questionId]: boolean }
+      elapsedSeconds: 0,
+      timerRunning: true,
+      timerIntervalId: null
+    };
+
+    /**
+     * Constrói uma nova lista embaralhada de questões com opções embaralhadas.
+     */
+    function buildShuffledQuestions() {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      return shuffleArray(QUESTION_BANK).map(q => {
+        if (q.type === 'objective') {
+          const shuffledOpts = shuffleArray(q.options).map((opt, idx) => ({
+            ...opt,
+            displayLetter: letters[idx] || String(idx + 1)
+          }));
+          return {
+            ...q,
+            shuffledOptions: shuffledOpts
+          };
+        }
+        return { ...q };
+      });
+    }
+
+    /**
+     * Verifica se uma questão está respondida.
+     */
+    function isQuestionAnswered(question) {
+      const ans = appState.answers[question.id];
+      if (!ans) return false;
+      if (question.type === 'objective') {
+        return Boolean(ans.selectedOptionId);
+      }
+      return Boolean(ans.text && ans.text.trim().length > 0);
+    }
+
+    /**
+     * Avalia se uma questão objetiva está correta.
+     */
+    function isObjectiveCorrect(question) {
+      if (question.type !== 'objective') return null;
+      const ans = appState.answers[question.id];
+      if (!ans || !ans.selectedOptionId) return false;
+      const chosen = question.shuffledOptions.find(o => o.id === ans.selectedOptionId);
+      return Boolean(chosen && chosen.isCorrect);
+    }
+
+    /**
+     * Retorna as questões que correspondem aos filtros ativos de tema e status.
+     */
+    function getFilteredQuestions() {
+      return appState.questions.filter(q => {
+        const matchesTopic = appState.topicFilter === 'Todas' || q.topic === appState.topicFilter;
+        if (!matchesTopic) return false;
+
+        const answered = isQuestionAnswered(q);
+        if (appState.statusFilter === 'Respondidas') return answered;
+        if (appState.statusFilter === 'Não respondidas') return !answered;
+        return true;
+      });
+    }
+
+    /**
+     * Exibe um aviso não bloqueante no topo da área principal.
+     */
+    function showBanner(message, type = 'info') {
+      const container = document.getElementById('bannerMessageContainer');
+      if (!container) return;
+
+      const styles = {
+        info: 'bg-brand-50 border-brand-200 text-brand-950',
+        warn: 'bg-amber-50 border-amber-300 text-amber-950',
+        success: 'bg-emerald-50 border-emerald-300 text-emerald-950'
+      };
+
+      container.className = 'max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 block';
+      container.innerHTML = `
+        <div class="rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 ${styles[type] || styles.info}">
+          <span>${escapeHtml(message)}</span>
+          <button type="button" id="closeBannerBtn" class="text-xs font-bold underline opacity-75 hover:opacity-100 cursor-pointer">
+            Fechar
+          </button>
+        </div>
+      `;
+
+      const closeBtn = document.getElementById('closeBannerBtn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          container.classList.add('hidden');
+          container.innerHTML = '';
+        });
+      }
+    }
+
+    /**
+     * Atualiza o cabeçalho: contador de respondidas, marcadas e barra de progresso.
+     */
+    function updateHeaderProgress() {
+      const total = appState.questions.length;
+      const answered = appState.questions.filter(isQuestionAnswered).length;
+      const flagged = Object.values(appState.flagged).filter(Boolean).length;
+      const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = String(answered);
+      document.getElementById('totalCount').textContent = String(total);
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('flaggedBadge').textContent = `${flagged} ${flagged === 1 ? 'marcada' : 'marcadas'} para revisar`;
+    }
+
+    /**
+     * Atualiza o estilo visual dos botões de filtro por tema e status.
+     */
+    function updateFilterButtonsUI() {
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        const topic = btn.getAttribute('data-topic');
+        const active = topic === appState.topicFilter;
+        btn.className = active
+          ? 'topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-brand-800 text-white shadow-2xs'
+          : 'topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        const status = btn.getAttribute('data-status');
+        const active = status === appState.statusFilter;
+        btn.className = active
+          ? 'status-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white'
+          : 'status-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      const singleBtn = document.getElementById('modeSingleBtn');
+      const continuousBtn = document.getElementById('modeContinuousBtn');
+      if (appState.viewMode === 'single') {
+        singleBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer';
+        continuousBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      } else {
+        continuousBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer';
+        singleBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      }
+    }
+
+    /**
+     * Renderiza o mapa lateral de questões.
+     */
+    function renderNavigator(filteredQuestions) {
+      const grid = document.getElementById('questionNavigatorGrid');
+      const summary = document.getElementById('filteredSummaryBadge');
+      const singleNavButtons = document.getElementById('singleNavButtons');
+      const prevBtn = document.getElementById('prevQuestionBtn');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      summary.textContent = `${filteredQuestions.length} ${filteredQuestions.length === 1 ? 'exibida' : 'exibidas'}`;
+
+      if (filteredQuestions.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-xs text-slate-500 py-2">Nenhuma questão neste filtro.</p>';
+        singleNavButtons.classList.add('hidden');
+        return;
+      }
+
+      if (appState.viewMode === 'single') {
+        singleNavButtons.classList.remove('hidden');
+        prevBtn.disabled = appState.currentIndex <= 0;
+        nextBtn.disabled = appState.currentIndex >= filteredQuestions.length - 1;
+      } else {
+        singleNavButtons.classList.add('hidden');
+      }
+
+      grid.innerHTML = filteredQuestions.map((q, idx) => {
+        const globalNumber = appState.questions.findIndex(item => item.id === q.id) + 1;
+        const isCurrent = appState.viewMode === 'single' && idx === appState.currentIndex;
+        const isAnswered = isQuestionAnswered(q);
+        const isFlagged = Boolean(appState.flagged[q.id]);
+
+        let btnStyle = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (isCurrent) {
+          btnStyle = 'bg-brand-600 text-white border-brand-700 ring-2 ring-brand-200 font-bold';
+        } else if (isFlagged) {
+          btnStyle = 'bg-amber-100 text-amber-950 border-amber-400 font-bold';
+        } else if (isAnswered) {
+          btnStyle = 'bg-emerald-50 text-emerald-900 border-emerald-400 font-semibold';
+        }
+
+        return `
+          <button
+            type="button"
+            data-nav-index="${idx}"
+            data-question-id="${escapeHtml(q.id)}"
+            class="nav-item-btn h-9 rounded-lg border text-xs transition cursor-pointer flex items-center justify-center ${btnStyle}"
+            title="Questão ${globalNumber} (${escapeHtml(q.topic)})"
+          >
+            ${globalNumber}
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.nav-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetIdx = Number(btn.getAttribute('data-nav-index'));
+          const qId = btn.getAttribute('data-question-id');
+          if (appState.viewMode === 'single') {
+            appState.currentIndex = targetIdx;
+            renderQuestionsArea();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const cardEl = document.getElementById(`card-${qId}`);
+            if (cardEl) {
+              cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+    }
+
+    /**
+     * Retorna a cor de destaque da tag de tema.
+     */
+    function getTopicBadgeClasses(topic) {
+      switch (topic) {
+        case 'Crase':
+          return 'bg-purple-50 text-purple-800 border-purple-200';
+        case 'Coordenação':
+          return 'bg-sky-50 text-sky-800 border-sky-200';
+        case 'Subordinação':
+          return 'bg-teal-50 text-teal-800 border-teal-200';
+        default:
+          return 'bg-slate-100 text-slate-800 border-slate-200';
+      }
+    }
+
+    /**
+     * Renderiza o bloco de feedback imediato (quando ativado) ou de correção final.
+     */
+    function renderFeedbackBlock(question) {
+      const showFeedback = appState.instantFeedback || appState.isSubmitted;
+      if (!showFeedback) return '';
+
+      const ans = appState.answers[question.id] || {};
+
+      if (question.type === 'objective') {
+        if (!ans.selectedOptionId && !appState.isSubmitted) return '';
+        const correct = isObjectiveCorrect(question);
+        const correctOption = question.shuffledOptions.find(o => o.isCorrect);
+
+        return `
+          <div class="mt-4 rounded-xl border p-4 text-xs sm:text-sm space-y-2 ${correct ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950' : 'bg-rose-50/90 border-rose-200 text-rose-950'}">
+            <div class="flex items-center justify-between gap-2 font-bold">
+              <span>${correct ? 'Resposta correta!' : (ans.selectedOptionId ? 'Resposta incorreta.' : 'Questão não respondida.')}</span>
+              ${!correct && correctOption ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-white/80 border border-rose-200">Gabarito: ${escapeHtml(correctOption.displayLetter)}</span>` : ''}
+            </div>
+            <p class="leading-relaxed text-slate-800">${escapeHtml(question.explanation)}</p>
+          </div>
+        `;
+      }
+
+      // Questão discursiva: gabarito comentado e autochecagem
+      const hasTyped = Boolean(ans.text && ans.text.trim().length > 0);
+      if (!hasTyped && !appState.isSubmitted && !appState.instantFeedback) return '';
+
+      const checklistHtml = Array.isArray(question.checklist) && question.checklist.length > 0
+        ? `
+          <div class="pt-2 border-t border-brand-200/70 space-y-1.5">
+            <p class="text-xs font-bold text-brand-900">Pontos essenciais para autochecagem:</p>
+            <ul class="list-disc list-inside space-y-1 text-xs text-slate-700">
+              ${question.checklist.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </div>
+        `
+        : '';
+
+      return `
+        <div class="mt-4 rounded-xl border border-brand-200 bg-brand-50/70 p-4 text-xs sm:text-sm space-y-2.5 text-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-brand-950">Gabarito comentado (Autochecagem)</span>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-900 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                data-selfcheck-id="${escapeHtml(question.id)}"
+                class="selfcheck-input rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
+                ${ans.selfChecked ? 'checked' : ''}
+              />
+              <span>Marcar como conferida</span>
+            </label>
+          </div>
+          <p class="leading-relaxed"><strong>Resposta esperada:</strong> ${escapeHtml(question.modelAnswer)}</p>
+          <p class="leading-relaxed text-slate-700"><strong>Comentário:</strong> ${escapeHtml(question.explanation)}</p>
+          ${checklistHtml}
+        </div>
+      `;
+    }
+
+    /**
+     * Renderiza o HTML de um cartão de questão.
+     */
+    function renderQuestionCard(question, displayIndex) {
+      const globalNumber = appState.questions.findIndex(item => item.id === question.id) + 1;
+      const ans = appState.answers[question.id] || {};
+      const isFlagged = Boolean(appState.flagged[question.id]);
+      const showFeedback = appState.instantFeedback || appState.isSubmitted;
+      const correctObj = question.type === 'objective' ? isObjectiveCorrect(question) : null;
+
+      let statusPill = '';
+      if (appState.isSubmitted && question.type === 'objective') {
+        statusPill = correctObj
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Acertou</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">Errou</span>';
+      } else if (question.type === 'discursive') {
+        statusPill = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Discursiva</span>';
+      } else {
+        statusPill = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Objetiva</span>';
+      }
+
+      const excerptHtml = question.excerpt
+        ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border-l-4 border-brand-600 text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(question.excerpt)}</div>`
+        : '';
+
+      let bodyHtml = '';
+      if (question.type === 'objective') {
+        bodyHtml = `
+          <div class="mt-4 space-y-2.5" role="radiogroup" aria-label="Alternativas da questão ${globalNumber}">
+            ${question.shuffledOptions.map(opt => {
+              const isSelected = ans.selectedOptionId === opt.id;
+              let rowClass = 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30 text-slate-800';
+              let badgeClass = 'bg-slate-100 text-slate-700 border-slate-300';
+
+              if (showFeedback && (isSelected || opt.isCorrect)) {
+                if (opt.isCorrect) {
+                  rowClass = 'border-emerald-500 bg-emerald-50/90 text-emerald-950 font-medium';
+                  badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+                } else if (isSelected && !opt.isCorrect) {
+                  rowClass = 'border-rose-500 bg-rose-50/90 text-rose-950 font-medium';
+                  badgeClass = 'bg-rose-600 text-white border-rose-600';
+                }
+              } else if (isSelected) {
+                rowClass = 'border-brand-600 bg-brand-50/80 text-brand-950 font-medium ring-1 ring-brand-600';
+                badgeClass = 'bg-brand-700 text-white border-brand-700';
+              }
+
+              return `
+                <button
+                  type="button"
+                  data-question-id="${escapeHtml(question.id)}"
+                  data-option-id="${escapeHtml(opt.id)}"
+                  aria-pressed="${isSelected}"
+                  class="option-btn w-full text-left p-3.5 rounded-xl border transition cursor-pointer flex items-start gap-3 ${rowClass}"
+                >
+                  <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClass}">
+                    ${escapeHtml(opt.displayLetter)}
+                  </span>
+                  <span class="text-sm leading-relaxed flex-1">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="mt-4 space-y-2">
+            <label for="textarea-${escapeHtml(question.id)}" class="block text-xs font-bold text-slate-700">
+              Sua resposta discursiva:
+            </label>
+            <textarea
+              id="textarea-${escapeHtml(question.id)}"
+              data-question-id="${escapeHtml(question.id)}"
+              rows="4"
+              placeholder="Redija sua análise e justificativa aqui..."
+              class="discursive-input w-full rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition"
+            >${escapeHtml(ans.text || '')}</textarea>
+          </div>
+        `;
+      }
+
+      const feedbackHtml = renderFeedbackBlock(question);
+
+      return `
+        <article id="card-${escapeHtml(question.id)}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 transition">
+          <!-- Cabeçalho do cartão -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-extrabold bg-brand-900 text-white">
+                Questão ${globalNumber}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${getTopicBadgeClasses(question.topic)}">
+                ${escapeHtml(question.topic)}
+              </span>
+              ${statusPill}
+            </div>
+
+            <button
+              type="button"
+              data-flag-id="${escapeHtml(question.id)}"
+              class="flag-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${isFlagged ? 'bg-amber-100 text-amber-900 border-amber-400' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}"
+              aria-pressed="${isFlagged}"
+            >
+              <svg class="w-3.5 h-3.5" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5v14M5 5h11l-1.5 3.5L16 12H5"></path>
+              </svg>
+              <span>${isFlagged ? 'Marcada' : 'Marcar'}</span>
+            </button>
+          </div>
+
+          <!-- Enunciado -->
+          <div class="mt-4">
+            <h3 class="text-base sm:text-[17px] font-semibold text-slate-900 leading-snug">
+              ${escapeHtml(question.prompt)}
+            </h3>
+            ${excerptHtml}
+          </div>
+
+          <!-- Alternativas ou campo discursivo -->
+          ${bodyHtml}
+
+          <!-- Feedback / Gabarito -->
+          ${feedbackHtml}
+
+          <!-- Rodapé interno no modo uma por vez -->
+          ${appState.viewMode === 'single' ? `
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-step="-1"
+                class="step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+                ${displayIndex <= 0 ? 'disabled' : ''}
+              >
+                ← Questão anterior
+              </button>
+              <span class="text-xs font-semibold text-slate-500">
+                ${displayIndex + 1} de ${appState.questions.length} neste recorte
+              </span>
+              <button
+                type="button"
+                data-step="1"
+                class="step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+                ${displayIndex >= appState.questions.length - 1 ? 'disabled' : ''}
+              >
+                Próxima questão →
+              </button>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    /**
+     * Associa eventos de interação aos elementos renderizados nas questões.
+     */
+    function attachQuestionEvents() {
+      const workspace = document.getElementById('questionsWorkspace');
+
+      // Seleção de alternativa objetiva
+      workspace.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = btn.getAttribute('data-question-id');
+          const optId = btn.getAttribute('data-option-id');
+          if (!qId || !optId) return;
+
+          appState.answers[qId] = {
+            ...(appState.answers[qId] || {}),
+            selectedOptionId: optId
+          };
+
+          updateHeaderProgress();
+          renderQuestionsArea();
+        });
+      });
+
+      // Digitação em questão discursiva
+      workspace.querySelectorAll('.discursive-input').forEach(textarea => {
+        textarea.addEventListener('input', () => {
+          const qId = textarea.getAttribute('data-question-id');
+          if (!qId) return;
+
+          const prev = appState.answers[qId] || {};
+          const wasAnswered = Boolean(prev.text && prev.text.trim().length > 0);
+          const nowAnswered = textarea.value.trim().length > 0;
+
+          appState.answers[qId] = {
+            ...prev,
+            text: textarea.value
+          };
+
+          updateHeaderProgress();
+          if (wasAnswered !== nowAnswered) {
+            renderNavigator(getFilteredQuestions());
+          }
+        });
+      });
+
+      // Autochecagem em questão discursiva
+      workspace.querySelectorAll('.selfcheck-input').forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+          const qId = checkbox.getAttribute('data-selfcheck-id');
+          if (!qId) return;
+          appState.answers[qId] = {
+            ...(appState.answers[qId] || {}),
+            selfChecked: checkbox.checked
+          };
+        });
+      });
+
+      // Botão marcar para revisar
+      workspace.querySelectorAll('.flag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = btn.getAttribute('data-flag-id');
+          if (!qId) return;
+          appState.flagged[qId] = !appState.flagged[qId];
+          updateHeaderProgress();
+          renderQuestionsArea();
+        });
+      });
+
+      // Botões anterior / próxima no cartão
+      workspace.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.getAttribute('data-step'));
+          const filtered = getFilteredQuestions();
+          const nextIdx = appState.currentIndex + delta;
+          if (nextIdx >= 0 && nextIdx < filtered.length) {
+            appState.currentIndex = nextIdx;
+            renderQuestionsArea();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    /**
+     * Renderiza a área principal de questões conforme modo de visualização e filtros.
+     */
+    function renderQuestionsArea() {
+      const workspace = document.getElementById('questionsWorkspace');
+      const filtered = getFilteredQuestions();
+
+      if (appState.currentIndex >= filtered.length) {
+        appState.currentIndex = Math.max(0, filtered.length - 1);
+      }
+
+      if (filtered.length === 0) {
+        workspace.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+            <p class="text-base font-bold text-slate-900">Nenhuma questão encontrada com os filtros atuais.</p>
+            <p class="text-sm text-slate-600">Tente alterar o tema ou o status de resposta para visualizar as questões.</p>
+            <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white transition cursor-pointer">
+              Mostrar todas as questões
+            </button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('resetFiltersBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            appState.topicFilter = 'Todas';
+            appState.statusFilter = 'Todas';
+            appState.currentIndex = 0;
+            updateFilterButtonsUI();
+            renderQuestionsArea();
+          });
+        }
+        renderNavigator(filtered);
+        return;
+      }
+
+      if (appState.viewMode === 'single') {
+        const currentQuestion = filtered[appState.currentIndex];
+        workspace.innerHTML = renderQuestionCard(currentQuestion, appState.currentIndex);
+      } else {
+        workspace.innerHTML = filtered.map((q, idx) => renderQuestionCard(q, idx)).join('');
+      }
+
+      attachQuestionEvents();
+      renderNavigator(filtered);
+    }
+
+    /**
+     * Calcula estatísticas objetivas gerais e por tema.
+     */
+    function computeGradingStats() {
+      const objectiveQuestions = appState.questions.filter(q => q.type === 'objective');
+      const totalObjective = objectiveQuestions.length;
+      let correctObjective = 0;
+
+      const topics = ['Crase', 'Coordenação', 'Subordinação'];
+      const topicBreakdown = {};
+
+      topics.forEach(t => {
+        const tObj = objectiveQuestions.filter(q => q.topic === t);
+        const tDis = appState.questions.filter(q => q.topic === t && q.type === 'discursive');
+        let tCorrect = 0;
+        let tAnsweredObj = 0;
+
+        tObj.forEach(q => {
+          if (isQuestionAnswered(q)) tAnsweredObj += 1;
+          if (isObjectiveCorrect(q)) {
+            tCorrect += 1;
+            correctObjective += 1;
+          }
+        });
+
+        let tAnsweredDis = 0;
+        tDis.forEach(q => {
+          if (isQuestionAnswered(q)) tAnsweredDis += 1;
+        });
+
+        topicBreakdown[t] = {
+          objectiveTotal: tObj.length,
+          objectiveCorrect: tCorrect,
+          objectiveAnswered: tAnsweredObj,
+          objectivePercent: tObj.length > 0 ? Math.round((tCorrect / tObj.length) * 100) : 0,
+          discursiveTotal: tDis.length,
+          discursiveAnswered: tAnsweredDis
+        };
+      });
+
+      const scoreOutOfTen = totalObjective > 0 ? Number(((correctObjective / totalObjective) * 10).toFixed(1)) : 0;
+      const accuracyPercent = totalObjective > 0 ? Math.round((correctObjective / totalObjective) * 100) : 0;
+      const discursiveTotal = appState.questions.filter(q => q.type === 'discursive').length;
+      const discursiveAnswered = appState.questions.filter(q => q.type === 'discursive' && isQuestionAnswered(q)).length;
+
+      return {
+        totalObjective,
+        correctObjective,
+        scoreOutOfTen,
+        accuracyPercent,
+        discursiveTotal,
+        discursiveAnswered,
+        topicBreakdown
+      };
+    }
+
+    /**
+     * Renderiza o painel de resultado final, desempenho por tema e revisão comentada de todas as 45 questões.
+     */
+    function renderResultsPanel() {
+      const panel = document.getElementById('resultsPanel');
+      if (!appState.isSubmitted) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+        return;
+      }
+
+      const stats = computeGradingStats();
+      const topics = ['Crase', 'Coordenação', 'Subordinação'];
+
+      const reviewQuestions = appState.questions
+        .map((q, idx) => ({ question: q, number: idx + 1 }))
+        .filter(item => {
+          if (appState.reviewFilter === 'errors') {
+            if (item.question.type === 'objective') {
+              return !isObjectiveCorrect(item.question);
+            }
+            // Em discursivas, considera pendente de revisão se não marcada como conferida ou não respondida
+            const ans = appState.answers[item.question.id] || {};
+            return !ans.selfChecked;
+          }
+          return true;
+        });
+
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+          <!-- Cabeçalho do resultado -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200">
+            <div class="space-y-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                Simulado Corrigido
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Desempenho e Revisão Comentada
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Tempo registrado: <strong class="font-mono text-slate-800">${formatTime(appState.elapsedSeconds)}</strong> • Discursivas respondidas: <strong>${stats.discursiveAnswered} de ${stats.discursiveTotal}</strong> (com autochecagem abaixo).
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-3 rounded-2xl bg-brand-50 border border-brand-200 text-center">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Nota (0 a 10)</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-brand-950 tabular-nums">${stats.scoreOutOfTen.toFixed(1)}</div>
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Acertos Obj.</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950 tabular-nums">${stats.accuracyPercent}%</div>
+                <div class="text-[11px] font-semibold text-emerald-800">${stats.correctObjective}/${stats.totalObjective}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumo por tema -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Resumo por Tema</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              ${topics.map(t => {
+                const tb = stats.topicBreakdown[t];
+                return `
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm font-bold text-slate-900">${escapeHtml(t)}</span>
+                      <span class="text-sm font-extrabold text-brand-800 tabular-nums">${tb.objectivePercent}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-brand-600 rounded-full" style="width: ${tb.objectivePercent}%;"></div>
+                    </div>
+                    <div class="text-xs text-slate-600 flex items-center justify-between pt-0.5">
+                      <span>Objetivas: <strong>${tb.objectiveCorrect}/${tb.objectiveTotal}</strong></span>
+                      <span>Discursivas: <strong>${tb.discursiveAnswered}/${tb.discursiveTotal}</strong></span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Controles da revisão comentada -->
+          <div class="pt-2 border-t border-slate-200 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Revisão Comentada Completa (45 questões)</h3>
+                <p class="text-xs text-slate-500">Confira o gabarito, sua resposta, a explicação gramatical e faça a autochecagem das discursivas.</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-auto">
+                <button id="reviewAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${appState.reviewFilter === 'all' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
+                  Todas as questões
+                </button>
+                <button id="reviewErrorsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${appState.reviewFilter === 'errors' ? 'bg-rose-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
+                  Apenas erros / pendentes
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 max-h-[680px] overflow-y-auto custom-scroll pr-1">
+              ${reviewQuestions.length === 0 ? `
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-center text-sm font-semibold text-emerald-900">
+                  Nenhuma questão incorreta ou pendente neste filtro de revisão.
+                </div>
+              ` : reviewQuestions.map(({ question, number }) => {
+                const ans = appState.answers[question.id] || {};
+                if (question.type === 'objective') {
+                  const correct = isObjectiveCorrect(question);
+                  const chosenOpt = question.shuffledOptions.find(o => o.id === ans.selectedOptionId);
+                  const rightOpt = question.shuffledOptions.find(o => o.isCorrect);
+
+                  return `
+                    <div class="rounded-xl border p-4 space-y-2 ${correct ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-slate-900 text-white">Q.${number}</span>
+                          <span class="text-xs font-bold px-2 py-0.5 rounded-full border ${getTopicBadgeClasses(question.topic)}">${escapeHtml(question.topic)}</span>
+                        </div>
+                        <span class="text-xs font-bold ${correct ? 'text-emerald-700' : 'text-rose-700'}">
+                          ${correct ? 'Correta' : (chosenOpt ? 'Incorreta' : 'Não respondida')}
+                        </span>
+                      </div>
+                      <p class="text-sm font-semibold text-slate-900">${escapeHtml(question.prompt)}</p>
+                      <div class="text-xs space-y-1 text-slate-700">
+                        <p><strong>Sua resposta:</strong> ${chosenOpt ? `${escapeHtml(chosenOpt.displayLetter)}) ${escapeHtml(chosenOpt.text)}` : 'Nenhuma alternativa selecionada'}</p>
+                        <p><strong>Gabarito:</strong> ${rightOpt ? `${escapeHtml(rightOpt.displayLetter)}) ${escapeHtml(rightOpt.text)}` : ''}</p>
+                        <p class="pt-1 text-slate-800 leading-relaxed"><strong>Comentário:</strong> ${escapeHtml(question.explanation)}</p>
+                      </div>
+                    </div>
+                  `;
+                }
+
+                return `
+                  <div class="rounded-xl border border-brand-200 bg-brand-50/40 p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-slate-900 text-white">Q.${number}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full border ${getTopicBadgeClasses(question.topic)}">${escapeHtml(question.topic)}</span>
+                        <span class="text-xs font-semibold text-slate-500">Discursiva</span>
+                      </div>
+                      <label class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-900 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          data-review-selfcheck-id="${escapeHtml(question.id)}"
+                          class="review-selfcheck-input rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
+                          ${ans.selfChecked ? 'checked' : ''}
+                        />
+                        <span>Autochecagem concluída</span>
+                      </label>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-900">${escapeHtml(question.prompt)}</p>
+                    <div class="rounded-lg bg-white border border-slate-200 p-3 text-xs text-slate-800 whitespace-pre-line">
+                      <strong>Sua resposta:</strong> ${ans.text && ans.text.trim() ? escapeHtml(ans.text.trim()) : '<span class="italic text-slate-400">Não redigida</span>'}
+                    </div>
+                    <div class="text-xs text-slate-800 space-y-1 leading-relaxed">
+                      <p><strong>Gabarito comentado:</strong> ${escapeHtml(question.modelAnswer)}</p>
+                      <p class="text-slate-700">${escapeHtml(question.explanation)}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('reviewAllBtn').addEventListener('click', () => {
+        appState.reviewFilter = 'all';
+        renderResultsPanel();
+      });
+
+      document.getElementById('reviewErrorsBtn').addEventListener('click', () => {
+        appState.reviewFilter = 'errors';
+        renderResultsPanel();
+      });
+
+      panel.querySelectorAll('.review-selfcheck-input').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const qId = chk.getAttribute('data-review-selfcheck-id');
+          if (!qId) return;
+          appState.answers[qId] = {
+            ...(appState.answers[qId] || {}),
+            selfChecked: chk.checked
+          };
+          if (appState.reviewFilter === 'errors') {
+            renderResultsPanel();
+          }
+        });
+      });
+    }
+
+    /**
+     * Finaliza e corrige o simulado.
+     */
+    function submitExam() {
+      const answeredCount = appState.questions.filter(isQuestionAnswered).length;
+      if (answeredCount < appState.questions.length) {
+        const remaining = appState.questions.length - answeredCount;
+        showBanner(
+          `Simulado corrigido com ${answeredCount} de ${appState.questions.length} questões respondidas (${remaining} ${remaining === 1 ? 'restante' : 'restantes'}). Você pode continuar respondendo ou revisar o gabarito abaixo.`,
+          'warn'
+        );
+      } else {
+        showBanner('Todas as 45 questões foram avaliadas. Confira seu desempenho, a nota de 0 a 10 e a revisão comentada.', 'success');
+      }
+
+      appState.isSubmitted = true;
+      appState.reviewFilter = 'all';
+      renderResultsPanel();
+      renderQuestionsArea();
+
+      const panel = document.getElementById('resultsPanel');
+      if (panel) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * Reembaralha as questões mantendo ou limpando respostas.
+     */
+    function performReshuffle(clearAnswers) {
+      if (clearAnswers) {
+        appState.answers = {};
+        appState.flagged = {};
+        appState.isSubmitted = false;
+        appState.elapsedSeconds = 0;
+        appState.timerRunning = true;
+        document.getElementById('toggleTimerBtn').textContent = 'Pausar';
+        document.getElementById('timerDisplay').textContent = '00:00:00';
+        renderResultsPanel();
+      }
+
+      appState.questions = buildShuffledQuestions();
+      appState.currentIndex = 0;
+
+      updateHeaderProgress();
+      renderQuestionsArea();
+      if (appState.isSubmitted) {
+        renderResultsPanel();
+      }
+
+      showBanner(
+        clearAnswers
+          ? 'Respostas limpas e 45 questões reembaralhadas com sucesso.'
+          : 'Questões e alternativas reembaralhadas mantendo suas respostas salvas.',
+        'info'
+      );
+    }
+
+    /**
+     * Inicializa o cronômetro e os ouvintes globais.
+     */
+    function initApp() {
+      appState.questions = buildShuffledQuestions();
+
+      // Cronômetro
+      appState.timerIntervalId = setInterval(() => {
+        if (appState.timerRunning && !appState.isSubmitted) {
+          appState.elapsedSeconds += 1;
+          document.getElementById('timerDisplay').textContent = formatTime(appState.elapsedSeconds);
+        }
+      }, 1000);
+
+      document.getElementById('toggleTimerBtn').addEventListener('click', () => {
+        appState.timerRunning = !appState.timerRunning;
+        document.getElementById('toggleTimerBtn').textContent = appState.timerRunning ? 'Pausar' : 'Retomar';
+      });
+
+      // Modal de reembaralhar
+      const modal = document.getElementById('confirmReshuffleModal');
+      document.getElementById('reshuffleBtn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('cancelReshuffleBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('reshuffleKeepAnswersBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        performReshuffle(false);
+      });
+
+      document.getElementById('reshuffleClearAnswersBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        performReshuffle(true);
+      });
+
+      // Filtros por tema
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.topicFilter = btn.getAttribute('data-topic') || 'Todas';
+          appState.currentIndex = 0;
+          updateFilterButtonsUI();
+          renderQuestionsArea();
+        });
+      });
+
+      // Filtros por status
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.statusFilter = btn.getAttribute('data-status') || 'Todas';
+          appState.currentIndex = 0;
+          updateFilterButtonsUI();
+          renderQuestionsArea();
+        });
+      });
+
+      // Modo de visualização
+      document.getElementById('modeSingleBtn').addEventListener('click', () => {
+        appState.viewMode = 'single';
+        appState.currentIndex = 0;
+        updateFilterButtonsUI();
+        renderQuestionsArea();
+      });
+
+      document.getElementById('modeContinuousBtn').addEventListener('click', () => {
+        appState.viewMode = 'continuous';
+        updateFilterButtonsUI();
+        renderQuestionsArea();
+      });
+
+      // Correção imediata
+      const instantChk = document.getElementById('instantFeedbackCheckbox');
+      instantChk.checked = appState.instantFeedback;
+      instantChk.addEventListener('change', () => {
+        appState.instantFeedback = instantChk.checked;
+        renderQuestionsArea();
+      });
+
+      // Finalizar e corrigir
+      document.getElementById('finishExamBtn').addEventListener('click', submitExam);
+
+      // Renderização inicial segura
+      updateFilterButtonsUI();
+      updateHeaderProgress();
+      renderQuestionsArea();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
